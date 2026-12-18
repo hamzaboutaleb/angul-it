@@ -1,8 +1,22 @@
 @if (summary(); as results) {
   <main class="result">
     <section class="result__card" aria-labelledby="result-title">
-      <app-mascot class="result__mascot" />
-      <p class="result__brand">Angul-It</p>
+      <app-mascot class="result__mascot" mood="celebrate" />
+      <p class="result__brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="currentColor" />
+          <path
+            class="result__check"
+            d="M6 12l4 4 8-8"
+            stroke="white"
+            fill="none"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        Angul-It
+      </p>
       <h1 class="result__title" id="result-title">Verification complete!</h1>
 
       <dl class="result__stats">

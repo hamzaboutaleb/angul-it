@@ -6,7 +6,7 @@ import { Mascot } from '../../shared/mascot/mascot';
 @Component({
   imports: [Mascot],
   selector: 'app-result',
-  styleUrl: './result.css',
+  styleUrls: ['./result.css', './result-motion.css'],
   templateUrl: './result.html',
 })
 export class Result {
