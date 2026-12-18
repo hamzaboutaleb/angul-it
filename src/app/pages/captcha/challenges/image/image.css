@@ -1,31 +1,88 @@
 @reference "tailwindcss";
 
+.tiles__target {
+  @apply text-teal-700;
+}
+
+.tiles__count {
+  @apply mt-1 text-center text-sm text-slate-600;
+  font-variant-numeric: tabular-nums;
+}
+
 .tiles {
-  @apply mt-5 grid grid-cols-3 gap-2;
+  @apply mx-auto mt-4 grid max-w-xs grid-cols-3;
+  gap: clamp(8px, 2.5vw, 12px);
 }
 
 .tiles__item {
-  @apply relative cursor-pointer;
+  @apply relative aspect-square;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tiles__checkbox {
-  @apply absolute top-1 right-1 size-4 cursor-pointer accent-teal-700;
+  @apply absolute inset-0 z-10 size-full cursor-pointer opacity-0;
+}
+
+.tiles__checkbox:disabled {
+  cursor: default;
+}
+
+.tiles__face {
+  @apply relative block size-full rounded-2xl;
+  background: linear-gradient(145deg, white, #f3f7fa);
+  border: 1px solid #cbd8df;
+  box-shadow: 0 2px 0 #dfe7eb;
 }
 
 .tiles__image {
-  @apply aspect-square w-full rounded-xl border-2 border-slate-200 bg-slate-50;
+  @apply size-full;
+  filter: drop-shadow(0 3px 0 #122e351a);
 }
 
-.tiles__checkbox:checked + .tiles__image {
-  @apply border-teal-700 bg-teal-50;
+.tiles__check {
+  @apply absolute rounded-full bg-teal-700 text-white;
+  width: clamp(17px, 5vw, 22px);
+  top: 3%;
+  right: 3%;
+  transform: scale(0);
 }
 
-.tiles__checkbox:focus-visible + .tiles__image {
-  outline: 2px solid #115e59;
+.tiles__checkbox:checked + .tiles__face {
+  background: #d8faf0;
+  border-color: #08796c;
+  box-shadow:
+    inset 0 0 0 1px #08796c,
+    0 2px 0 #08796c;
+}
+
+.tiles__checkbox:checked + .tiles__face .tiles__image {
+  transform: scale(0.86);
+}
+
+.tiles__checkbox:checked + .tiles__face .tiles__check {
+  transform: scale(1);
+}
+
+.tiles__checkbox:focus-visible + .tiles__face {
+  outline: 3px solid #122e35;
   outline-offset: 2px;
 }
 
-.tiles__item:has(:disabled),
-.tiles__checkbox:disabled {
-  cursor: default;
+@media (hover: hover) {
+  .tiles__checkbox:enabled:hover + .tiles__face {
+    border-color: #08796c;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tiles__image,
+  .tiles__face {
+    transition:
+      transform 160ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+
+  .tiles__checkbox:enabled:active + .tiles__face {
+    transform: scale(0.96);
+  }
 }

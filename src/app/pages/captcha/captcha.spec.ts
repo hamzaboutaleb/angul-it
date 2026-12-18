@@ -69,12 +69,16 @@ describe('Captcha', () => {
     expect(page.textContent).toContain('Select every circle');
     const tiles = page.querySelectorAll('input');
     expect(tiles.length).toBe(2);
+    expect(tiles[0].getAttribute('aria-label')).toBe('mint circle');
+    expect(page.textContent).toContain('0 of 2 selected');
     tiles[0].click();
     tiles[1].click();
     expect(tiles[0].checked).toBe(true);
     tiles[0].click();
     expect(tiles[0].checked).toBe(false);
     expect(tiles[1].checked).toBe(true);
+    harness.detectChanges();
+    expect(page.textContent).toContain('1 of 2 selected');
   });
 
   it('checks all three forms, preserves solved stages and opens results', async () => {
@@ -175,6 +179,7 @@ describe('Captcha', () => {
     const tiles = Array.from(page.querySelectorAll('input'));
     expect(tiles.map((tile) => tile.checked)).toEqual([false, true]);
     expect(tiles.every((tile) => tile.disabled)).toBe(true);
+    expect(page.textContent).toContain('1 of 2 selected');
     page.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
     harness.detectChanges();
     expect(page.textContent).toContain('Challenge 2 of 2');

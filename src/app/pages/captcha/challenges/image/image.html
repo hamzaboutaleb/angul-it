@@ -1,4 +1,10 @@
-<h1 class="challenge__title" id="challenge-title">Select every {{ challenge().targetCategory }}</h1>
+<h1 class="challenge__title" id="challenge-title">
+  Select every <span class="tiles__target">{{ challenge().targetCategory }}</span>
+</h1>
+<p class="tiles__count" role="status">
+  {{ selectedCount }} of {{ challenge().images.length }} selected
+</p>
+
 <div class="tiles" role="group" aria-labelledby="challenge-title">
   @for (tile of challenge().images; track tile.id) {
     <label class="tiles__item">
@@ -7,8 +13,21 @@
         type="checkbox"
         [formControl]="answer().at($index)"
         [value]="tile.id"
+        [attr.aria-label]="tile.alt"
       />
-      <img class="tiles__image" [src]="tile.src" [alt]="tile.alt" />
+      <span class="tiles__face">
+        <img class="tiles__image" [src]="tile.src" alt="" draggable="false" />
+        <svg class="tiles__check" viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            d="m5 10 3.5 3.5L15 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
     </label>
   }
 </div>
