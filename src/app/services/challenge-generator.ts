@@ -3,10 +3,15 @@ import type { Challenge, ImageChallenge, MathChallenge, TextChallenge } from '..
 
 const shapes = ['circle', 'square', 'triangle'];
 const colors = ['mint', 'gold', 'pink'];
-const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const alphabet = [...'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'];
+const operators = ['+', '-', '×'] as const;
 
 function randomIndex(length: number): number {
   return Math.floor(Math.random() * length);
+}
+
+function pickRandom<T>(items: readonly T[]): T {
+  return items[randomIndex(items.length)];
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -19,37 +24,48 @@ function shuffle<T>(items: T[]): T[] {
 
 @Injectable({ providedIn: 'root' })
 export class ChallengeGenerator {
-  generate(): Challenge[] {
-    return shuffle([this.math(), this.text(), this.image()]);
+  generate(count = 3): Challenge[] {
+    if (!Number.isSafeInteger(count) || count < 0) {
+      throw new RangeError('Challenge count must be a non-negative integer.');
+    }
+
+    const challenges: Challenge[] = [];
+
+    while (challenges.length < count) {
+      const batch = shuffle([this.math(), this.text(), this.image()]);
+      challenges.push(...batch);
+    }
+
+    return challenges.slice(0, count);
   }
 
   private math(): MathChallenge {
-    const operators = ['+', '-', '×'] as const;
-    const operator = operators[randomIndex(operators.length)];
+    const operator = pickRandom(operators);
     const left = randomIndex(9) + 1;
-    const right = randomIndex(operator === '-' ? left : 9) + 1;
+    const maxRight = operator === '-' ? left : 9;
+    const right = randomIndex(maxRight) + 1;
     return { type: 'math', left, operator, right };
   }
 
   private text(): TextChallenge {
-    const code = Array.from({ length: 5 }, () => alphabet[randomIndex(alphabet.length)]).join('');
+    const code = Array.from({ length: 5 }, () => pickRandom(alphabet)).join('');
     return { type: 'text', code };
   }
 
   private image(): ImageChallenge {
-    const images = shapes.flatMap((shape) =>
-      colors.map((color) => ({
-        id: `${color}-${shape}`,
-        src: `shapes/${color}-${shape}.svg`,
-        alt: `${color} ${shape}`,
-        category: shape,
-      })),
+    const targetCategory = pickRandom(shapes);
+    const images = shapes.flatMap((category) =>
+      colors.map((color) => {
+        const id = `${color}-${category}`;
+        return {
+          id,
+          src: `shapes/${id}.svg`,
+          alt: `${color} ${category}`,
+          category,
+        };
+      }),
     );
 
-    return {
-      type: 'image',
-      targetCategory: shapes[randomIndex(shapes.length)],
-      images: shuffle(images),
-    };
+    return { type: 'image', targetCategory, images: shuffle(images) };
   }
 }

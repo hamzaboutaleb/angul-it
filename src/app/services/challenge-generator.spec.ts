@@ -7,6 +7,22 @@ describe('ChallengeGenerator', () => {
     expect(challenges.map((challenge) => challenge.type).sort()).toEqual(['image', 'math', 'text']);
   });
 
+  it('supports counts below and above the default', () => {
+    const generator = TestBed.inject(ChallengeGenerator);
+    expect(generator.generate(0)).toEqual([]);
+    expect(generator.generate(2)).toHaveLength(2);
+
+    const challenges = generator.generate(7);
+    expect(challenges).toHaveLength(7);
+    expect(new Set(challenges.slice(3, 6).map((challenge) => challenge.type)).size).toBe(3);
+  });
+
+  it('rejects invalid counts', () => {
+    const generator = TestBed.inject(ChallengeGenerator);
+    expect(() => generator.generate(-1)).toThrow(RangeError);
+    expect(() => generator.generate(1.5)).toThrow(RangeError);
+  });
+
   it('keeps arithmetic nonnegative and produces a five-character code', () => {
     const challenges = TestBed.inject(ChallengeGenerator).generate();
     const math = challenges.find((challenge) => challenge.type === 'math')!;
