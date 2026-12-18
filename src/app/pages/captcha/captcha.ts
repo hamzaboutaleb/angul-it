@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ChallengeService } from '../../services/challenge';
 import { Mascot } from '../../shared/mascot/mascot';
 
 @Component({
@@ -7,4 +8,6 @@ import { Mascot } from '../../shared/mascot/mascot';
   styleUrl: './captcha.css',
   templateUrl: './captcha.html',
 })
-export class Captcha {}
+export class Captcha {
+  protected readonly challenges = inject(ChallengeService);
+}

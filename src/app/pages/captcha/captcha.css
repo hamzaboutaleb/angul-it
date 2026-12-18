@@ -35,6 +35,10 @@
   @apply h-1.5 flex-1 rounded-full bg-slate-200;
 }
 
+.captcha__step--solved {
+  @apply bg-teal-400;
+}
+
 .captcha__step--current {
   @apply bg-teal-700;
 }

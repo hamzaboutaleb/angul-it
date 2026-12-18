@@ -1,34 +1,60 @@
-<main class="captcha">
-  <section class="captcha__card" aria-labelledby="challenge-title">
-    <app-mascot class="captcha__mascot" />
+@let session = challenges.session();
+@let challenge = challenges.currentStage()?.challenge;
 
-    <header class="captcha__header">
-      <span class="captcha__brand">Angul-It</span>
-      <span>Challenge 1 of 3</span>
-    </header>
-    <div class="captcha__progress" aria-hidden="true">
-      <span class="captcha__step captcha__step--current"></span>
-      <span class="captcha__step"></span>
-      <span class="captcha__step"></span>
-    </div>
+@if (session && challenge) {
+  <main class="captcha">
+    <section class="captcha__card" aria-labelledby="challenge-title">
+      <app-mascot class="captcha__mascot" />
 
-    <h1 class="captcha__title" id="challenge-title">Solve the equation</h1>
-    <p class="captcha__equation" id="equation">8 + 5 = ?</p>
-    <label class="captcha__label" for="answer">Your answer</label>
-    <input
-      class="captcha__answer"
-      id="answer"
-      type="text"
-      inputmode="numeric"
-      autocomplete="off"
-      aria-describedby="equation"
-    />
+      <header class="captcha__header">
+        <span class="captcha__brand">Angul-It</span>
+        <span aria-live="polite"
+          >Challenge {{ session.currentStageIndex + 1 }} of {{ session.stages.length }}</span
+        >
+      </header>
+      <div class="captcha__progress" aria-hidden="true">
+        @for (stage of session.stages; track $index) {
+          <span
+            class="captcha__step"
+            [class.captcha__step--current]="$index === session.currentStageIndex"
+            [class.captcha__step--solved]="stage.solved"
+          ></span>
+        }
+      </div>
 
-    <footer class="captcha__actions">
-      <button class="captcha__button" type="button" disabled>Previous</button>
-      <button class="captcha__button captcha__button--primary" type="button" disabled>
-        Next
-      </button>
-    </footer>
-  </section>
-</main>
+      <h1 class="captcha__title" id="challenge-title">
+        @switch (challenge.type) {
+          @case ('math') {
+            Solve the equation
+          }
+          @case ('text') {
+            Enter the code
+          }
+          @case ('image') {
+            Select every {{ challenge.targetCategory }}
+          }
+        }
+      </h1>
+      @if (challenge.type === 'math') {
+        <p class="captcha__equation" id="equation">
+          {{ challenge.left }} {{ challenge.operator }} {{ challenge.right }} = ?
+        </p>
+        <label class="captcha__label" for="answer">Your answer</label>
+        <input
+          class="captcha__answer"
+          id="answer"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          aria-describedby="equation"
+        />
+      }
+      <footer class="captcha__actions">
+        <button class="captcha__button" type="button" disabled>Previous</button>
+        <button class="captcha__button captcha__button--primary" type="button" disabled>
+          Next
+        </button>
+      </footer>
+    </section>
+  </main>
+}
