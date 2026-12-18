@@ -6,7 +6,7 @@
 </p>
 <label class="challenge__label" for="answer">Code shown above</label>
 <input
-  [formControl]="answer()"
+  [formField]="answer()"
   class="challenge__answer"
   id="answer"
   type="text"
@@ -14,5 +14,4 @@
   autocapitalize="characters"
   spellcheck="false"
   aria-describedby="code"
-  [maxLength]="challenge().code.length"
 />

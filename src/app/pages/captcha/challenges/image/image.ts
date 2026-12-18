@@ -1,18 +1,20 @@
 import { Component, input } from '@angular/core';
-import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, type FieldTree } from '@angular/forms/signals';
 import type { ImageChallenge } from '../../../../models/challenge';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [FormField],
   selector: 'app-image-challenge',
   templateUrl: './image.html',
   styleUrls: ['../challenge.css', './image.css'],
 })
 export class ImageChallengeComponent {
   readonly challenge = input.required<ImageChallenge>();
-  readonly answer = input.required<FormArray<FormControl<boolean>>>();
+  readonly answer = input.required<FieldTree<boolean[]>>();
 
   protected get selectedCount(): number {
-    return this.answer().controls.filter((control) => control.value).length;
+    return this.answer()()
+      .value()
+      .filter((selected) => selected).length;
   }
 }

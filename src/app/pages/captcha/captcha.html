@@ -4,10 +4,7 @@
 @if (session && active) {
   <main class="captcha">
     <section class="captcha__card" aria-labelledby="challenge-title">
-      <app-mascot
-        class="captcha__mascot"
-        [mood]="error() ? 'concerned' : correct() || reviewing() ? 'happy' : 'idle'"
-      />
+      <app-mascot class="captcha__mascot" [mood]="mascotMood()" />
 
       <header class="captcha__header">
         <span class="captcha__brand">Angul-It</span>
@@ -29,38 +26,30 @@
         }
       </div>
 
-      <form [formGroup]="form()" (ngSubmit)="submit()" (input)="clearFeedback()">
+      <form novalidate (submit)="submit($event)" (input)="clearFeedback()">
         <div class="captcha__viewport" [class.captcha__viewport--back]="backwards()">
           <div #panel class="captcha__panel" [class.captcha__panel--error]="error()">
-            @switch (active.type) {
-              @case ('math') {
-                <app-math-challenge
-                  class="captcha__stage"
-                  animate.enter="captcha__enter"
-                  animate.leave="captcha__leave"
-                  [challenge]="active"
-                  [answer]="form().controls.text"
-                />
-              }
-              @case ('text') {
-                <app-text-challenge
-                  class="captcha__stage"
-                  animate.enter="captcha__enter"
-                  animate.leave="captcha__leave"
-                  [challenge]="active"
-                  [answer]="form().controls.text"
-                />
-              }
-              @case ('image') {
-                <app-image-challenge
-                  class="captcha__stage"
-                  animate.enter="captcha__enter"
-                  animate.leave="captcha__leave"
-                  [challenge]="active"
-                  [answer]="form().controls.tiles"
-                />
-              }
+            <!-- Key the wrapper by type so switching challenge types runs the transition. -->
+            @for (stage of [active]; track stage.type) {
+              <div
+                class="captcha__stage"
+                animate.enter="captcha__enter"
+                animate.leave="captcha__leave"
+              >
+                @switch (stage.type) {
+                  @case ('math') {
+                    <app-math-challenge [challenge]="stage" [answer]="form.text" />
+                  }
+                  @case ('text') {
+                    <app-text-challenge [challenge]="stage" [answer]="form.text" />
+                  }
+                  @case ('image') {
+                    <app-image-challenge [challenge]="stage" [answer]="form.tiles" />
+                  }
+                }
+              </div>
             }
+
             @if (reviewing()) {
               <p class="captcha__solved" role="status">Challenge solved</p>
             }
@@ -79,7 +68,7 @@
             Previous
           </button>
           <button class="captcha__button captcha__button--primary" type="submit">
-            {{ session.currentStageIndex === session.stages.length - 1 ? 'Finish' : 'Next' }}
+            {{ isLastStage() ? 'Finish' : 'Next' }}
           </button>
         </footer>
       </form>

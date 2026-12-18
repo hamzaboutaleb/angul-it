@@ -11,8 +11,7 @@
       <input
         class="tiles__checkbox"
         type="checkbox"
-        [formControl]="answer().at($index)"
-        [value]="tile.id"
+        [formField]="answer()[$index]"
         [attr.aria-label]="tile.alt"
       />
       <span class="tiles__face">

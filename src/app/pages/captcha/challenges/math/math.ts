@@ -1,14 +1,14 @@
 import { Component, input } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, type FieldTree } from '@angular/forms/signals';
 import type { MathChallenge } from '../../../../models/challenge';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [FormField],
   selector: 'app-math-challenge',
   templateUrl: './math.html',
   styleUrl: '../challenge.css',
 })
 export class MathChallengeComponent {
   readonly challenge = input.required<MathChallenge>();
-  readonly answer = input.required<FormControl<string>>();
+  readonly answer = input.required<FieldTree<string>>();
 }
