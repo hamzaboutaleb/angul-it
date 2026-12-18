@@ -14,12 +14,13 @@
 }
 
 .result__mascot {
-  @apply absolute left-1/2 w-44 max-w-full;
-  bottom: 100%;
+  @apply absolute bottom-full left-1/2 w-44 max-w-full;
+
   transform: translate(-50%, 16%);
 }
 
 .result__brand {
+  @apply flex items-center justify-center gap-2;
   @apply mb-2 font-bold tracking-[0.18em] text-teal-700 uppercase;
   font-size: 0.875rem;
 }

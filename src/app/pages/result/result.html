@@ -20,18 +20,12 @@
       <h1 class="result__title" id="result-title">Verification complete!</h1>
 
       <dl class="result__stats">
-        <div>
-          <dt>Solved</dt>
-          <dd>{{ results.stages.length }}/{{ results.stages.length }}</dd>
-        </div>
-        <div>
-          <dt>Attempts</dt>
-          <dd>{{ results.attempts }}</dd>
-        </div>
-        <div>
-          <dt>Time</dt>
-          <dd>{{ results.duration }}</dd>
-        </div>
+        @for (stat of results.stats; track stat.label) {
+          <div>
+            <dt>{{ stat.label }}</dt>
+            <dd>{{ stat.value }}</dd>
+          </div>
+        }
       </dl>
 
       <ul aria-label="Completed challenges">
@@ -42,6 +36,7 @@
           </li>
         }
       </ul>
+
       <button type="button" class="result__restart" (click)="restart()">Restart Challenge</button>
       <a class="result__home" routerLink="/">Back to Home</a>
     </section>

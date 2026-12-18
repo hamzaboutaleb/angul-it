@@ -21,15 +21,22 @@ export class Result {
 
   protected readonly summary = computed(() => {
     const session = this.challenges.session();
+
     if (!session || session.completedAt === null) return null;
 
-    const seconds = Math.max(0, Math.floor((session.completedAt - session.startedAt) / 1000));
-    const minutes = Math.floor(seconds / 60);
-    return {
-      stages: session.stages,
-      attempts: session.stages.reduce((total, stage) => total + stage.attempts, 0),
-      duration: minutes + ':' + String(seconds % 60).padStart(2, '0'),
-    };
+    const { stages, startedAt, completedAt } = session;
+    const elapsedSeconds = Math.max(0, Math.floor((completedAt - startedAt) / 1000));
+    const minutes = Math.floor(elapsedSeconds / 60);
+    const seconds = String(elapsedSeconds % 60).padStart(2, '0');
+    const attempts = stages.reduce((total, stage) => total + stage.attempts, 0);
+
+    const stats = [
+      { label: 'Solved', value: `${stages.length}/${stages.length}` },
+      { label: 'Attempts', value: attempts },
+      { label: 'Time', value: `${minutes}:${seconds}` },
+    ];
+
+    return { stages, stats };
   });
 
   protected restart(): void {
