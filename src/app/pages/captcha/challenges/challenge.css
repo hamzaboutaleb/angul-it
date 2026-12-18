@@ -29,3 +29,7 @@
   outline: 3px solid #115e59;
   outline-offset: 3px;
 }
+
+.challenge__answer:disabled {
+  @apply border-teal-700 bg-teal-50 text-teal-900 opacity-100;
+}

@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { mathResult } from '../../services/check-answer';
 import { ChallengeService } from '../../services/challenge';
 import { Mascot } from '../../shared/mascot/mascot';
 import { MathChallengeComponent } from './challenges/math/math';
@@ -25,10 +26,12 @@ export class Captcha {
   protected readonly error = signal('');
   protected readonly challenge = computed(() => this.challenges.currentStage()?.challenge);
 
+  protected readonly reviewing = computed(() => this.challenges.currentStage()?.solved ?? false);
+
   protected readonly form = computed(() => {
     const challenge = this.challenge();
     const images = challenge?.type === 'image' ? challenge.images : [];
-    return new FormGroup({
+    const form = new FormGroup({
       text: new FormControl('', {
         nonNullable: true,
         validators:
@@ -41,6 +44,22 @@ export class Captcha {
           : null,
       ),
     });
+
+    if (challenge && this.reviewing()) {
+      if (challenge.type === 'image') {
+        form.controls.tiles.setValue(
+          images.map((image) => image.category === challenge.targetCategory),
+        );
+      } else {
+        // Sessions saved before review mode only contain the original prompt.
+        const saved = this.challenges.currentStage()?.acceptedText;
+        form.controls.text.setValue(
+          saved ?? (challenge.type === 'math' ? String(mathResult(challenge)) : challenge.code),
+        );
+      }
+      form.disable();
+    }
+    return form;
   });
 
   protected previous(): void {
@@ -52,7 +71,7 @@ export class Captcha {
     const challenge = this.challenge();
     if (!challenge) return;
 
-    if (this.challenges.currentStage()?.solved) {
+    if (this.reviewing()) {
       this.challenges.nextStage();
       return;
     }

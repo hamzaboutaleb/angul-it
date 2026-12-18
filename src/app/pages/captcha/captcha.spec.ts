@@ -120,9 +120,17 @@ describe('Captcha', () => {
     page.querySelector<HTMLButtonElement>('button[type=button]')!.click();
     harness.detectChanges();
     expect(page.textContent).toContain('Challenge solved');
+    expect(page.textContent).toContain('4 - 4 = ?');
+    expect(page.querySelector('input')?.disabled).toBe(true);
+    expect(page.querySelector('input')?.value).toBe('0');
     submit();
     expect(service.session()?.stages[0].attempts).toBe(2);
     enter('ba729');
+    page.querySelector<HTMLButtonElement>('button[type=button]')!.click();
+    harness.detectChanges();
+    expect(page.querySelector('input')?.value).toBe('ba729');
+    expect(page.querySelector('input')?.disabled).toBe(true);
+    submit();
     expect(page.textContent).toContain('Finish');
     submit();
     expect(page.textContent).toContain('Select at least one image');
@@ -139,5 +147,38 @@ describe('Captcha', () => {
     expect(service.progress()).toBe(100);
     expect(service.session()?.stages.map((stage) => stage.attempts)).toEqual([2, 1, 2]);
     expect(TestBed.inject(Router).url).toBe('/result');
+  });
+
+  it('restores a locked image selection after refresh and resumes on Next', async () => {
+    const service = TestBed.inject(ChallengeService);
+    service.startSession([
+      {
+        type: 'image',
+        targetCategory: 'circle',
+        images: ['square', 'circle'].map((category) => ({
+          id: category,
+          category,
+          alt: category,
+          src: `shapes/mint-${category}.svg`,
+        })),
+      },
+      { type: 'text', code: 'B7WXY' },
+    ]);
+    service.submitAnswer(['circle']);
+    service.previousStage();
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/captcha', Captcha);
+    const page = harness.routeNativeElement!;
+    const tiles = Array.from(page.querySelectorAll('input'));
+    expect(tiles.map((tile) => tile.checked)).toEqual([false, true]);
+    expect(tiles.every((tile) => tile.disabled)).toBe(true);
+    page.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+    harness.detectChanges();
+    expect(page.textContent).toContain('Challenge 2 of 2');
+    expect(page.querySelector('input')?.disabled).toBe(false);
+    expect(TestBed.inject(ChallengeService).session()?.stages[0].attempts).toBe(1);
   });
 });

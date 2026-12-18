@@ -23,20 +23,19 @@
       </div>
 
       <form [formGroup]="form()" (ngSubmit)="submit()" (input)="error.set('')">
-        @if (challenges.currentStage()?.solved) {
-          <h1 class="captcha__solved" id="challenge-title">Challenge solved</h1>
-        } @else {
-          @switch (active.type) {
-            @case ('math') {
-              <app-math-challenge [challenge]="active" [answer]="form().controls.text" />
-            }
-            @case ('text') {
-              <app-text-challenge [challenge]="active" [answer]="form().controls.text" />
-            }
-            @case ('image') {
-              <app-image-challenge [challenge]="active" [answer]="form().controls.tiles" />
-            }
+        @switch (active.type) {
+          @case ('math') {
+            <app-math-challenge [challenge]="active" [answer]="form().controls.text" />
           }
+          @case ('text') {
+            <app-text-challenge [challenge]="active" [answer]="form().controls.text" />
+          }
+          @case ('image') {
+            <app-image-challenge [challenge]="active" [answer]="form().controls.tiles" />
+          }
+        }
+        @if (reviewing()) {
+          <p class="captcha__solved" role="status">Challenge solved</p>
         }
         @if (error()) {
           <p class="captcha__error" role="alert">{{ error() }}</p>

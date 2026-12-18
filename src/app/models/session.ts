@@ -4,6 +4,7 @@ export interface ChallengeStage {
   readonly challenge: Challenge;
   readonly attempts: number;
   readonly solved: boolean;
+  readonly acceptedText?: string;
 }
 
 export interface Session {

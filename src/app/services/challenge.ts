@@ -75,7 +75,12 @@ export class ChallengeService {
 
     const solved = checkAnswer(stage.challenge, answer);
     const stages = [...session.stages];
-    stages[session.currentStageIndex] = { ...stage, solved, attempts: stage.attempts + 1 };
+    stages[session.currentStageIndex] = {
+      ...stage,
+      solved,
+      attempts: stage.attempts + 1,
+      acceptedText: solved && typeof answer === 'string' ? answer : undefined,
+    };
     const updated = { ...session, stages };
     if (solved) return this.advance(updated);
     this.updateSession(updated);

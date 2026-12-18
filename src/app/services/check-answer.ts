@@ -1,4 +1,4 @@
-import type { Challenge } from '../models/challenge';
+import type { Challenge, MathChallenge } from '../models/challenge';
 
 export type Answer = string | readonly string[];
 
@@ -19,7 +19,10 @@ export function checkAnswer(challenge: Challenge, answer: Answer): boolean {
     return value.toUpperCase() === challenge.code;
   }
 
-  const { left, operator, right } = challenge;
+  return /^\d+$/.test(value) && Number(value) === mathResult(challenge);
+}
+
+export function mathResult({ left, operator, right }: MathChallenge): number {
   const results = { '+': left + right, '-': left - right, '×': left * right };
-  return /^\d+$/.test(value) && Number(value) === results[operator];
+  return results[operator];
 }

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import type { Challenge } from '../models/challenge';
+import { checkAnswer } from './check-answer';
 import type { Session } from '../models/session';
 
 export const SESSION_KEY = 'angul-it.session.v1';
@@ -57,6 +58,10 @@ function validSession(session: Session): boolean {
     if (!Number.isSafeInteger(stage.attempts) || stage.attempts < 0) return false;
     if (typeof stage.solved !== 'boolean') return false;
     if (stage.solved && (stage.attempts === 0 || reachedUnsolved)) return false;
+    if (stage.acceptedText !== undefined) {
+      if (!stage.solved || typeof stage.acceptedText !== 'string') return false;
+      if (!checkAnswer(stage.challenge, stage.acceptedText)) return false;
+    }
     if (!stage.solved) reachedUnsolved = true;
   }
 
