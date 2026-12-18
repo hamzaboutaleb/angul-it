@@ -4,13 +4,20 @@
 @if (session && active) {
   <main class="captcha">
     <section class="captcha__card" aria-labelledby="challenge-title">
-      <app-mascot class="captcha__mascot" />
+      <app-mascot
+        class="captcha__mascot"
+        [mood]="error() ? 'concerned' : correct() || reviewing() ? 'happy' : 'idle'"
+      />
 
       <header class="captcha__header">
         <span class="captcha__brand">Angul-It</span>
-        <span aria-live="polite"
-          >Challenge {{ session.currentStageIndex + 1 }} of {{ session.stages.length }}</span
-        >
+        <span aria-live="polite">
+          @if (correct()) {
+            <span class="captcha__check" aria-hidden="true">✓</span>
+            <span class="captcha__announcement">Correct. </span>
+          }
+          Challenge {{ session.currentStageIndex + 1 }} of {{ session.stages.length }}
+        </span>
       </header>
       <div class="captcha__progress" aria-hidden="true">
         @for (stage of session.stages; track $index) {
@@ -22,24 +29,46 @@
         }
       </div>
 
-      <form [formGroup]="form()" (ngSubmit)="submit()" (input)="error.set('')">
-        @switch (active.type) {
-          @case ('math') {
-            <app-math-challenge [challenge]="active" [answer]="form().controls.text" />
-          }
-          @case ('text') {
-            <app-text-challenge [challenge]="active" [answer]="form().controls.text" />
-          }
-          @case ('image') {
-            <app-image-challenge [challenge]="active" [answer]="form().controls.tiles" />
-          }
-        }
-        @if (reviewing()) {
-          <p class="captcha__solved" role="status">Challenge solved</p>
-        }
-        @if (error()) {
-          <p class="captcha__error" role="alert">{{ error() }}</p>
-        }
+      <form [formGroup]="form()" (ngSubmit)="submit()" (input)="clearFeedback()">
+        <div class="captcha__viewport" [class.captcha__viewport--back]="backwards()">
+          <div #panel class="captcha__panel" [class.captcha__panel--error]="error()">
+            @switch (active.type) {
+              @case ('math') {
+                <app-math-challenge
+                  class="captcha__stage"
+                  animate.enter="captcha__enter"
+                  animate.leave="captcha__leave"
+                  [challenge]="active"
+                  [answer]="form().controls.text"
+                />
+              }
+              @case ('text') {
+                <app-text-challenge
+                  class="captcha__stage"
+                  animate.enter="captcha__enter"
+                  animate.leave="captcha__leave"
+                  [challenge]="active"
+                  [answer]="form().controls.text"
+                />
+              }
+              @case ('image') {
+                <app-image-challenge
+                  class="captcha__stage"
+                  animate.enter="captcha__enter"
+                  animate.leave="captcha__leave"
+                  [challenge]="active"
+                  [answer]="form().controls.tiles"
+                />
+              }
+            }
+            @if (reviewing()) {
+              <p class="captcha__solved" role="status">Challenge solved</p>
+            }
+            @if (error()) {
+              <p class="captcha__error" role="alert">{{ error() }}</p>
+            }
+          </div>
+        </div>
         <footer class="captcha__actions">
           <button
             class="captcha__button"

@@ -1,0 +1,121 @@
+@reference "tailwindcss";
+
+.captcha__check {
+  @apply inline-block font-bold text-teal-700;
+}
+
+.captcha__announcement {
+  @apply sr-only;
+}
+
+.captcha__viewport {
+  --offset: 32px;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.captcha__viewport--back {
+  --offset: -32px;
+}
+
+.captcha__panel {
+  position: relative;
+  display: flow-root;
+}
+
+.captcha__stage {
+  display: flow-root;
+}
+
+.captcha__leave {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  interactivity: inert;
+}
+
+.captcha__step {
+  position: relative;
+  overflow: hidden;
+}
+
+.captcha__step::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0d9488;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.captcha__step--solved.captcha__step--current::after {
+  background: #115e59;
+}
+
+.captcha__step--solved::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .captcha__viewport {
+    transition: height 300ms ease;
+  }
+
+  .captcha__enter {
+    animation: slide-in 220ms 80ms ease-out both;
+  }
+
+  .captcha__leave {
+    animation: slide-out 135ms ease-in both;
+  }
+
+  .captcha__step::after {
+    transition: transform 320ms ease-out;
+  }
+
+  .captcha__panel--error .captcha__stage {
+    animation: shake 260ms ease-out;
+  }
+
+  .captcha__check,
+  .captcha__error,
+  .captcha__solved {
+    animation: appear 180ms ease-out;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--offset));
+    }
+  }
+
+  @keyframes slide-out {
+    to {
+      opacity: 0;
+      transform: translateX(calc(-1 * var(--offset)));
+    }
+  }
+
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-4px);
+    }
+    40%,
+    80% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+.captcha__card:has(input:focus) {
+  --eye-offset: 3px;
+}

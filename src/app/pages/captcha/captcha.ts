@@ -1,4 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { mathResult } from '../../services/check-answer';
@@ -17,12 +26,16 @@ import { ImageChallengeComponent } from './challenges/image/image';
     ImageChallengeComponent,
   ],
   selector: 'app-captcha',
-  styleUrl: './captcha.css',
+  styleUrls: ['./captcha.css', './captcha-motion.css'],
   templateUrl: './captcha.html',
 })
 export class Captcha {
   protected readonly challenges = inject(ChallengeService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  protected readonly backwards = signal(false);
+  protected readonly correct = signal(false);
   protected readonly error = signal('');
   protected readonly challenge = computed(() => this.challenges.currentStage()?.challenge);
 
@@ -62,8 +75,27 @@ export class Captcha {
     return form;
   });
 
-  protected previous(): void {
+  constructor() {
+    afterNextRender(() => {
+      const panel = this.panel()?.nativeElement;
+      if (!panel || typeof ResizeObserver === 'undefined') return;
+      const viewport = panel.parentElement!;
+      const observer = new ResizeObserver(([entry]) => {
+        viewport.style.height = entry.contentRect.height + 'px';
+      });
+      observer.observe(panel);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  protected clearFeedback(): void {
     this.error.set('');
+    this.correct.set(false);
+  }
+
+  protected previous(): void {
+    this.backwards.set(true);
+    this.clearFeedback();
     this.challenges.previousStage();
   }
 
@@ -71,6 +103,8 @@ export class Captcha {
     const challenge = this.challenge();
     if (!challenge) return;
 
+    this.backwards.set(false);
+    this.correct.set(false);
     if (this.reviewing()) {
       this.challenges.nextStage();
       return;
@@ -100,6 +134,7 @@ export class Captcha {
     }
 
     this.error.set('');
+    this.correct.set(true);
     if (this.challenges.isCompleted()) {
       void this.router.navigate(['/result'], { replaceUrl: true });
     }

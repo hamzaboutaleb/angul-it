@@ -116,14 +116,19 @@ describe('Captcha', () => {
     expect(service.currentStage()?.attempts).toBe(0);
     enter('1');
     expect(page.textContent).toContain('Incorrect');
+    expect(page.querySelector('.mascot')?.getAttribute('data-mood')).toBe('concerned');
     expect(service.currentStage()?.attempts).toBe(1);
     enter('0');
     expect(page.textContent).toContain('Challenge 2 of 3');
     expect(service.progress()).toBe(33);
+    expect(page.querySelector('.mascot')?.getAttribute('data-mood')).toBe('happy');
+    expect(page.querySelector('.captcha__check')).toBeTruthy();
 
     page.querySelector<HTMLButtonElement>('button[type=button]')!.click();
     harness.detectChanges();
     expect(page.textContent).toContain('Challenge solved');
+    expect(page.querySelector('.captcha__viewport--back')).toBeTruthy();
+    expect(page.querySelector('.captcha__check')).toBeNull();
     expect(page.textContent).toContain('4 - 4 = ?');
     expect(page.querySelector('input')?.disabled).toBe(true);
     expect(page.querySelector('input')?.value).toBe('0');
