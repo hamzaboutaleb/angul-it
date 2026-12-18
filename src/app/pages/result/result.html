@@ -1,1 +1,34 @@
-<p>result works!</p>
+@if (summary(); as results) {
+  <main class="result">
+    <section class="result__card" aria-labelledby="result-title">
+      <app-mascot class="result__mascot" />
+      <p class="result__brand">Angul-It</p>
+      <h1 class="result__title" id="result-title">Verification complete!</h1>
+
+      <dl class="result__stats">
+        <div>
+          <dt>Solved</dt>
+          <dd>{{ results.stages.length }}/{{ results.stages.length }}</dd>
+        </div>
+        <div>
+          <dt>Attempts</dt>
+          <dd>{{ results.attempts }}</dd>
+        </div>
+        <div>
+          <dt>Time</dt>
+          <dd>{{ results.duration }}</dd>
+        </div>
+      </dl>
+
+      <ul aria-label="Completed challenges">
+        @for (stage of results.stages; track $index) {
+          <li class="result__stage">
+            <span>{{ labels[stage.challenge.type] }}</span>
+            <span>{{ stage.attempts }} {{ stage.attempts === 1 ? 'attempt' : 'attempts' }}</span>
+          </li>
+        }
+      </ul>
+      <button type="button" class="result__restart" (click)="restart()">Restart Challenge</button>
+    </section>
+  </main>
+}

@@ -1,0 +1,59 @@
+@reference "tailwindcss";
+
+.result {
+  @apply grid min-h-dvh place-items-center px-4 pt-32 pb-10 text-center;
+  color: #122e35;
+  background-color: #ecfaf6;
+  background-image: radial-gradient(#c2e4dc 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.result__card {
+  @apply relative w-full max-w-md rounded-3xl bg-white px-5 pt-10 pb-8 sm:px-10;
+  box-shadow: 0 12px 48px #155c501a, 0 3px 0 #c5e5de;
+}
+
+.result__mascot {
+  @apply absolute left-1/2 w-44 max-w-full;
+  bottom: 100%;
+  transform: translate(-50%, 16%);
+}
+
+.result__brand {
+  @apply mb-2 font-bold tracking-[0.18em] text-teal-700 uppercase;
+  font-size: 0.875rem;
+}
+
+.result__title {
+  @apply font-extrabold;
+  font-size: clamp(1.4rem, 6vw, 1.875rem);
+  letter-spacing: -0.03em;
+}
+
+.result__stats {
+  @apply mt-6 mb-3 grid grid-cols-3 rounded-2xl bg-teal-50 py-4;
+  font-size: 0.875rem;
+}
+
+.result__stats dd {
+  @apply font-bold text-teal-800;
+  font-size: 1.375rem;
+}
+
+.result__stage {
+  @apply flex flex-wrap justify-between gap-1 py-3;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.result__stage span:last-child {
+  color: #475569;
+}
+
+.result__restart {
+  @apply mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-teal-700 font-semibold text-white hover:bg-teal-800;
+}
+
+.result__restart:focus-visible {
+  outline: 3px solid #115e59;
+  outline-offset: 4px;
+}
