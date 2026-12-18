@@ -53,6 +53,19 @@ describe('Result', () => {
     expect(completed.routeNativeElement?.textContent).toContain('2 attempts');
   });
 
+  it('returns Home without replacing the completed session', async () => {
+    service.startSession([{ type: 'text', code: 'ABC23' }]);
+    service.submitAnswer('ABC23');
+    const completed = service.session();
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/result', Result);
+
+    harness.routeNativeElement!.querySelector('a')!.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/');
+    expect(service.session()).toBe(completed);
+  });
+
   it('shows elapsed time and attempts, then restarts with fresh stages', async () => {
     const clock = vi.spyOn(Date, 'now');
     try {

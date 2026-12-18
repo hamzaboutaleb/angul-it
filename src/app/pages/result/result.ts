@@ -1,10 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ChallengeService } from '../../services/challenge';
 import { Mascot } from '../../shared/mascot/mascot';
 
 @Component({
-  imports: [Mascot],
+  imports: [Mascot, RouterLink],
   selector: 'app-result',
   styleUrls: ['./result.css', './result-motion.css'],
   templateUrl: './result.html',

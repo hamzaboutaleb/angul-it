@@ -53,6 +53,11 @@
   @apply mt-6 min-h-12 w-full cursor-pointer rounded-xl bg-teal-700 font-semibold text-white hover:bg-teal-800;
 }
 
+.result__home {
+  @apply mt-2 flex min-h-11 items-center justify-center rounded-xl font-semibold text-teal-800 hover:bg-teal-50;
+}
+
+.result__home:focus-visible,
 .result__restart:focus-visible {
   outline: 3px solid #115e59;
   outline-offset: 4px;
