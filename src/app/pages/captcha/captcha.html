@@ -1,1 +1,34 @@
-<p>captcha works!</p>
+<main class="captcha">
+  <section class="captcha__card" aria-labelledby="challenge-title">
+    <app-mascot class="captcha__mascot" />
+
+    <header class="captcha__header">
+      <span class="captcha__brand">Angul-It</span>
+      <span>Challenge 1 of 3</span>
+    </header>
+    <div class="captcha__progress" aria-hidden="true">
+      <span class="captcha__step captcha__step--current"></span>
+      <span class="captcha__step"></span>
+      <span class="captcha__step"></span>
+    </div>
+
+    <h1 class="captcha__title" id="challenge-title">Solve the equation</h1>
+    <p class="captcha__equation" id="equation">8 + 5 = ?</p>
+    <label class="captcha__label" for="answer">Your answer</label>
+    <input
+      class="captcha__answer"
+      id="answer"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-describedby="equation"
+    />
+
+    <footer class="captcha__actions">
+      <button class="captcha__button" type="button" disabled>Previous</button>
+      <button class="captcha__button captcha__button--primary" type="button" disabled>
+        Next
+      </button>
+    </footer>
+  </section>
+</main>

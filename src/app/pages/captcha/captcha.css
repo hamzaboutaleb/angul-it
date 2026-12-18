@@ -1,0 +1,90 @@
+@reference "tailwindcss";
+
+.captcha {
+  @apply grid min-h-dvh place-items-center px-4 pt-32 pb-10;
+  color: #122e35;
+  background-color: #ecfaf6;
+  background-image: radial-gradient(#c2e4dc 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.captcha__card {
+  @apply relative w-full max-w-md rounded-3xl bg-white px-6 pt-10 pb-8 sm:px-10;
+  box-shadow: 0 12px 48px #155c501a, 0 3px 0 #c5e5de;
+}
+
+.captcha__mascot {
+  @apply absolute left-1/2 w-44 max-w-full;
+  bottom: 100%;
+  transform: translate(-50%, 16%);
+}
+
+.captcha__header {
+  @apply flex items-center justify-between text-sm text-slate-600;
+}
+
+.captcha__brand {
+  @apply font-bold tracking-[0.18em] text-teal-700 uppercase;
+}
+
+.captcha__progress {
+  @apply mt-3 flex gap-2;
+}
+
+.captcha__step {
+  @apply h-1.5 flex-1 rounded-full bg-slate-200;
+}
+
+.captcha__step--current {
+  @apply bg-teal-700;
+}
+
+.captcha__title {
+  @apply mt-7 text-center font-bold;
+  font-size: 1.5rem;
+}
+
+.captcha__equation {
+  @apply my-5 rounded-2xl bg-teal-50 py-6 text-center font-bold;
+  font-size: 2.25rem;
+}
+
+.captcha__label {
+  @apply block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.captcha__answer {
+  @apply mt-2 w-full rounded-xl px-4 py-3;
+  border: 1px solid #94a3b8;
+}
+
+.captcha__answer:focus-visible,
+.captcha__button:focus-visible {
+  outline: 3px solid #115e59;
+  outline-offset: 3px;
+}
+
+.captcha__actions {
+  @apply mt-6 flex gap-3;
+}
+
+.captcha__button {
+  @apply min-h-12 flex-1 rounded-xl bg-slate-100;
+  font-weight: 600;
+}
+
+.captcha__button--primary {
+  @apply bg-teal-700 text-white;
+}
+
+.captcha__button:disabled {
+  cursor: not-allowed;
+  color: #475569;
+}
+
+.captcha__button--primary:disabled {
+  background-color: #ccfbf1;
+  color: #115e59;
+}

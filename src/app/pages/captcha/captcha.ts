@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { Mascot } from '../../shared/mascot/mascot';
 
 @Component({
-  imports: [],
+  imports: [Mascot],
   selector: 'app-captcha',
   styleUrl: './captcha.css',
   templateUrl: './captcha.html',
