@@ -2,7 +2,12 @@
 <div class="tiles" role="group" aria-labelledby="challenge-title">
   @for (tile of challenge().images; track tile.id) {
     <label class="tiles__item">
-      <input class="tiles__checkbox" type="checkbox" [value]="tile.id" />
+      <input
+        class="tiles__checkbox"
+        type="checkbox"
+        [formControl]="answer().at($index)"
+        [value]="tile.id"
+      />
       <img class="tiles__image" [src]="tile.src" [alt]="tile.alt" />
     </label>
   }
