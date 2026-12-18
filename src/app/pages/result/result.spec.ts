@@ -1,3 +1,4 @@
+import { SESSION_KEY } from '../../services/session-storage';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -9,6 +10,8 @@ import { Home } from '../home/home';
 import { Result } from './result';
 
 describe('Result', () => {
+  beforeEach(() => localStorage.removeItem(SESSION_KEY));
+
   let service: ChallengeService;
 
   beforeEach(() => {
@@ -30,6 +33,24 @@ describe('Result', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/result', Captcha);
     expect(harness.routeNativeElement?.textContent).toContain('Challenge 2 of 2');
+  });
+
+  it('restores progress before checking the CAPTCHA and result routes', async () => {
+    service.startSession([{ type: 'text', code: 'ABC23' }]);
+    service.submitAnswer('wrong');
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const active = await RouterTestingHarness.create();
+    await active.navigateByUrl('/result', Captcha);
+    const restored = TestBed.inject(ChallengeService);
+    expect(restored.currentStage()?.attempts).toBe(1);
+    restored.submitAnswer('ABC23');
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const completed = await RouterTestingHarness.create();
+    await completed.navigateByUrl('/result', Result);
+    expect(completed.routeNativeElement?.textContent).toContain('2 attempts');
   });
 
   it('shows elapsed time and attempts, then restarts with fresh stages', async () => {

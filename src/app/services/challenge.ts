@@ -1,3 +1,4 @@
+import { SessionStorage } from './session-storage';
 import { checkAnswer, type Answer } from './check-answer';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import type { Challenge } from '../models/challenge';
@@ -7,7 +8,8 @@ import { ChallengeGenerator } from './challenge-generator';
 @Injectable({ providedIn: 'root' })
 export class ChallengeService {
   private readonly generator = inject(ChallengeGenerator);
-  private readonly sessionState = signal<Session | null>(null);
+  private readonly storage = inject(SessionStorage);
+  private readonly sessionState = signal<Session | null>(this.storage.load());
   readonly session = this.sessionState.asReadonly();
 
   readonly currentStage = computed(() => {
@@ -47,7 +49,7 @@ export class ChallengeService {
       solved: false,
     }));
 
-    this.sessionState.set({
+    this.updateSession({
       stages,
       currentStageIndex: 0,
       startedAt: Date.now(),
@@ -59,7 +61,7 @@ export class ChallengeService {
     const session = this.session();
     if (!session || !this.canGoPrevious() || this.isCompleted()) return;
 
-    this.sessionState.set({ ...session, currentStageIndex: session.currentStageIndex - 1 });
+    this.updateSession({ ...session, currentStageIndex: session.currentStageIndex - 1 });
   }
 
   submitAnswer(answer: Answer): boolean {
@@ -74,20 +76,31 @@ export class ChallengeService {
     const solved = checkAnswer(stage.challenge, answer);
     const stages = [...session.stages];
     stages[session.currentStageIndex] = { ...stage, solved, attempts: stage.attempts + 1 };
-    this.sessionState.set({ ...session, stages });
-    return solved && this.nextStage();
+    const updated = { ...session, stages };
+    if (solved) return this.advance(updated);
+    this.updateSession(updated);
+    return false;
   }
 
   nextStage(): boolean {
     const session = this.session();
     if (!session || !this.currentStage()?.solved || this.isCompleted()) return false;
 
+    return this.advance(session);
+  }
+
+  private updateSession(session: Session): void {
+    this.sessionState.set(session);
+    this.storage.save(session);
+  }
+
+  private advance(session: Session): boolean {
     const next = session.currentStageIndex + 1;
     if (next < session.stages.length) {
-      this.sessionState.set({ ...session, currentStageIndex: next });
+      this.updateSession({ ...session, currentStageIndex: next });
     } else {
       if (!session.stages.every((stage) => stage.solved)) return false;
-      this.sessionState.set({ ...session, completedAt: Date.now() });
+      this.updateSession({ ...session, completedAt: Date.now() });
     }
     return true;
   }

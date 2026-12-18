@@ -1,7 +1,10 @@
+import { SESSION_KEY } from './session-storage';
 import { TestBed } from '@angular/core/testing';
 import { ChallengeService } from './challenge';
 
 describe('ChallengeService', () => {
+  beforeEach(() => localStorage.removeItem(SESSION_KEY));
+
   it('starts with the first challenge and no attempts on any stage', () => {
     const service = TestBed.inject(ChallengeService);
     const math = { type: 'math', left: 8, operator: '+', right: 5 } as const;

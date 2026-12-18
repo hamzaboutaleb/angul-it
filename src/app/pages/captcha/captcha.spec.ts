@@ -1,3 +1,4 @@
+import { SESSION_KEY } from '../../services/session-storage';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,6 +8,8 @@ import { Home } from '../home/home';
 import { Captcha } from './captcha';
 
 describe('Captcha', () => {
+  beforeEach(() => localStorage.removeItem(SESSION_KEY));
+
   beforeEach(() => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });

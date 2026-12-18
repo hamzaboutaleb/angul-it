@@ -1,3 +1,4 @@
+import { SESSION_KEY } from '../../services/session-storage';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { routes } from '../../app.routes';
@@ -5,6 +6,8 @@ import { ChallengeService } from '../../services/challenge';
 import { Home } from './home';
 
 describe('Home', () => {
+  beforeEach(() => localStorage.removeItem(SESSION_KEY));
+
   let component: Home;
   let fixture: ComponentFixture<Home>;
 
