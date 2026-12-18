@@ -5,5 +5,68 @@
 }
 
 .mascot {
-  @apply block w-full;
+  @apply block w-full overflow-visible;
+}
+
+.mascot__eyes,
+.mascot__head,
+.mascot__confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot[data-mood='idle'] .mascot__eyes {
+  translate: 0 var(--eye-offset, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot[data-mood='idle'] .mascot__eyes {
+    animation: blink 5s ease-in-out infinite;
+    transition: translate 140ms ease-out;
+  }
+
+  .mascot[data-mood='happy'] .mascot__head,
+  .mascot[data-mood='celebrate'] .mascot__head {
+    transform-origin: bottom;
+    animation: cheer 420ms ease-out;
+  }
+
+  .mascot__confetti {
+    animation: burst 900ms ease-out both;
+  }
+
+  @keyframes blink {
+    0%,
+    70%,
+    74%,
+    100% {
+      transform: scaleY(1);
+    }
+    72% {
+      transform: scaleY(0.08);
+    }
+  }
+
+  @keyframes cheer {
+    35% {
+      transform: scale(0.98, 1.05);
+    }
+    70% {
+      transform: scale(1.02, 0.98);
+    }
+  }
+
+  @keyframes burst {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.05);
+      opacity: 0;
+    }
+  }
 }

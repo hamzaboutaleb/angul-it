@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './mascot.css',
   templateUrl: './mascot.html',
 })
-export class Mascot {}
+export class Mascot {
+  readonly mood = input<'idle' | 'happy' | 'concerned' | 'celebrate'>('idle');
+}

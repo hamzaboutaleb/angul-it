@@ -1,5 +1,6 @@
 <svg
   class="mascot"
+  [attr.data-mood]="mood()"
   viewBox="0 0 260 150"
   fill="none"
   aria-hidden="true"
@@ -8,17 +9,35 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M130 45V19" />
-  <circle cx="130" cy="14" r="10" fill="#ffca59" />
-  <rect x="38" y="69" width="184" height="35" rx="12" fill="#20ae95" />
-  <rect x="52" y="37" width="156" height="89" rx="35" fill="#70ead0" />
-  <path d="M65 71Q66 50 89 49H108" stroke="#c9fff4" stroke-width="6" />
-  <rect x="70" y="62" width="120" height="53" rx="23" fill="#122e35" />
-  <g fill="#99ffe6" stroke="none">
-    <rect x="94" y="77" width="10" height="19" rx="5" />
-    <rect x="156" y="77" width="10" height="19" rx="5" />
+  <g class="mascot__head">
+    <path d="M130 45V19" />
+    <circle cx="130" cy="14" r="10" fill="#ffca59" />
+    <rect x="38" y="69" width="184" height="35" rx="12" fill="#20ae95" />
+    <rect x="52" y="37" width="156" height="89" rx="35" fill="#70ead0" />
+    <path d="M65 71Q66 50 89 49H108" stroke="#c9fff4" stroke-width="6" />
+    <rect x="70" y="62" width="120" height="53" rx="23" fill="#122e35" />
+    @if (mood() === 'happy' || mood() === 'celebrate') {
+      <path stroke="#99ffe6" d="M91 88Q99 71 107 88M153 88Q161 71 169 88M117 93Q130 110 143 93" />
+      <path stroke="#ffb4a9" d="M92 96H101M159 96H168" />
+    } @else {
+      <g class="mascot__eyes" fill="#99ffe6" stroke="none">
+        <rect x="94" y="77" width="10" height="19" rx="5" />
+        <rect x="156" y="77" width="10" height="19" rx="5" />
+      </g>
+      @if (mood() === 'concerned') {
+        <path stroke="#ffca59" d="M120 99Q130 90 140 99M90 75L103 71M157 71L170 75" />
+      } @else {
+        <path d="M120 93Q130 105 140 93" stroke="#99ffe6" />
+      }
+    }
   </g>
-  <path d="M120 93Q130 105 140 93" stroke="#99ffe6" />
+  @if (mood() === 'celebrate') {
+    <g class="mascot__confetti">
+      <path stroke="#ffad26" d="M29 82l-5 -7M65 20l-6 -9M228 59l8 -4M190 12l4 -8" />
+      <path stroke="#e85282" d="M7 110l7 -3M96 21l4 -6M242 100l5 7M168 21l-4 -8" />
+      <path stroke="#118670" d="M31 12l6 5M204 35l8 1M247 75l7 2" />
+    </g>
+  }
   <path d="M12 43H32M22 33V53M229 24H245M237 16V32" stroke="#14826f" />
   <path d="M1 127H259" stroke="white" stroke-width="5" />
   <g fill="#70ead0">
