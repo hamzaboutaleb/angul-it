@@ -2,6 +2,7 @@
 
 .home {
   @apply grid min-h-dvh place-items-center px-4 pt-40 pb-16 text-center;
+
   color: #122e35;
   background-color: #ecfaf6;
   background-image: radial-gradient(#c2e4dc 1px, transparent 1px);
@@ -9,13 +10,15 @@
 }
 
 .home__card {
-  @apply relative w-full max-w-md rounded-3xl bg-white px-6 pt-12 pb-8 sm:px-10 sm:pb-10;
+  @apply relative w-full max-w-md rounded-3xl bg-white px-6 pt-12 pb-8;
+  @apply sm:px-10 sm:pb-10;
+
   box-shadow: 0 12px 48px #155c501a, 0 3px 0 #c5e5de;
 }
 
 .home__mascot {
-  @apply absolute left-1/2 w-56 max-w-full;
-  bottom: 100%;
+  @apply absolute bottom-full left-1/2 w-56 max-w-full;
+
   transform: translate(-50%, 16%);
 }
 
@@ -32,8 +35,8 @@
 }
 
 .home__start {
-  @apply mt-8 flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-teal-700
-    px-4 font-semibold text-white hover:bg-teal-800;
+  @apply mt-8 flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-xl px-4;
+  @apply bg-teal-700 font-semibold text-white hover:bg-teal-800;
 
   &:focus-visible {
     outline: 3px solid #115e59;

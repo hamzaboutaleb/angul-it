@@ -1,29 +1,27 @@
-import { SESSION_KEY } from '../../services/session-storage';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { routes } from '../../app.routes';
 import { ChallengeService } from '../../services/challenge';
+import { SESSION_KEY } from '../../services/session-storage';
 import { Home } from './home';
 
 describe('Home', () => {
-  beforeEach(() => localStorage.removeItem(SESSION_KEY));
-
-  let component: Home;
   let fixture: ComponentFixture<Home>;
 
   beforeEach(async () => {
+    localStorage.removeItem(SESSION_KEY);
+
     await TestBed.configureTestingModule({
       imports: [Home],
       providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
-    component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
   it('starts a fresh session and navigates to the CAPTCHA page', async () => {
