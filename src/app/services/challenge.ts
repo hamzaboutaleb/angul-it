@@ -1,42 +1,30 @@
-import { SessionStorage } from './session-storage';
-import { checkAnswer, type Answer } from './check-answer';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import type { Challenge } from '../models/challenge';
-import type { Session } from '../models/session';
+import {
+  canAdvanceSession,
+  getCurrentStage,
+  getSessionProgress,
+  hasPreviousStage,
+  isSessionComplete,
+  type Session,
+} from '../models/session';
 import { ChallengeGenerator } from './challenge-generator';
+import { checkAnswer, type Answer } from './check-answer';
+import { SessionStorage } from './session-storage';
 
 @Injectable({ providedIn: 'root' })
 export class ChallengeService {
   private readonly generator = inject(ChallengeGenerator);
   private readonly storage = inject(SessionStorage);
   private readonly sessionState = signal<Session | null>(this.storage.load());
+
   readonly session = this.sessionState.asReadonly();
 
-  readonly currentStage = computed(() => {
-    const session = this.session();
-    return session?.stages[session.currentStageIndex] ?? null;
-  });
+  readonly currentStage = computed(() => getCurrentStage(this.session()));
+  readonly progress = computed(() => getSessionProgress(this.session()));
+  readonly isCompleted = computed(() => isSessionComplete(this.session()));
 
-  readonly progress = computed(() => {
-    const stages = this.session()?.stages;
-    if (!stages?.length) return 0;
-
-    const solved = stages.filter((stage) => stage.solved).length;
-    return Math.round((solved / stages.length) * 100);
-  });
-
-  readonly isCompleted = computed(() => {
-    const session = this.session();
-    if (!session) return false;
-
-    const hasCompletionTime = session.completedAt !== null;
-    const hasStages = session.stages.length > 0;
-    const allStagesSolved = session.stages.every((stage) => stage.solved);
-
-    return hasCompletionTime && hasStages && allStagesSolved;
-  });
-
-  readonly canGoPrevious = computed(() => (this.session()?.currentStageIndex ?? 0) > 0);
+  readonly canGoPrevious = computed(() => hasPreviousStage(this.session()));
 
   startSession(challenges: readonly Challenge[] = this.generator.generate()): void {
     if (challenges.length === 0) {
@@ -59,6 +47,7 @@ export class ChallengeService {
 
   previousStage(): void {
     const session = this.session();
+
     if (!session || !this.canGoPrevious() || this.isCompleted()) return;
 
     this.updateSession({ ...session, currentStageIndex: session.currentStageIndex - 1 });
@@ -67,29 +56,35 @@ export class ChallengeService {
   submitAnswer(answer: Answer): boolean {
     const session = this.session();
     const stage = this.currentStage();
-    if (!session || !stage || this.isCompleted()) return false;
-    if (stage.solved) return this.nextStage();
 
-    const empty = typeof answer === 'string' ? !answer.trim() : !answer.length;
-    if (empty) return false;
+    if (!session || !stage || this.isCompleted()) return false;
+    if (stage.solved) return this.advance(session);
+
+    const hasAnswer = typeof answer === 'string' ? answer.trim().length > 0 : answer.length > 0;
+    if (!hasAnswer) return false;
 
     const solved = checkAnswer(stage.challenge, answer);
+    const acceptedText = solved && typeof answer === 'string' ? answer : undefined;
     const stages = [...session.stages];
+
     stages[session.currentStageIndex] = {
       ...stage,
       solved,
       attempts: stage.attempts + 1,
-      acceptedText: solved && typeof answer === 'string' ? answer : undefined,
+      acceptedText,
     };
-    const updated = { ...session, stages };
-    if (solved) return this.advance(updated);
-    this.updateSession(updated);
+
+    const updatedSession = { ...session, stages };
+    if (solved) return this.advance(updatedSession);
+
+    this.updateSession(updatedSession);
     return false;
   }
 
   nextStage(): boolean {
     const session = this.session();
-    if (!session || !this.currentStage()?.solved || this.isCompleted()) return false;
+
+    if (!session || !canAdvanceSession(session)) return false;
 
     return this.advance(session);
   }
@@ -100,13 +95,17 @@ export class ChallengeService {
   }
 
   private advance(session: Session): boolean {
-    const next = session.currentStageIndex + 1;
-    if (next < session.stages.length) {
-      this.updateSession({ ...session, currentStageIndex: next });
-    } else {
-      if (!session.stages.every((stage) => stage.solved)) return false;
-      this.updateSession({ ...session, completedAt: Date.now() });
+    const nextStageIndex = session.currentStageIndex + 1;
+
+    if (nextStageIndex < session.stages.length) {
+      this.updateSession({ ...session, currentStageIndex: nextStageIndex });
+      return true;
     }
+
+    const allStagesSolved = session.stages.every((stage) => stage.solved);
+    if (!allStagesSolved) return false;
+
+    this.updateSession({ ...session, completedAt: Date.now() });
     return true;
   }
 }
