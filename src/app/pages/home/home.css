@@ -1,0 +1,42 @@
+@reference "tailwindcss";
+
+.home {
+  @apply grid min-h-dvh place-items-center px-4 pt-40 pb-16 text-center;
+  color: #122e35;
+  background-color: #ecfaf6;
+  background-image: radial-gradient(#c2e4dc 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.home__card {
+  @apply relative w-full max-w-md rounded-3xl bg-white px-6 pt-12 pb-8 sm:px-10 sm:pb-10;
+  box-shadow: 0 12px 48px #155c501a, 0 3px 0 #c5e5de;
+}
+
+.home__mascot {
+  @apply absolute left-1/2 w-56 max-w-full;
+  bottom: 100%;
+  transform: translate(-50%, 16%);
+}
+
+.home__brand {
+  @apply mb-3 text-sm font-bold tracking-[0.18em] text-teal-700 uppercase;
+}
+
+.home__title {
+  @apply text-3xl font-extrabold tracking-tight sm:text-4xl;
+}
+
+.home__description {
+  @apply mx-auto mt-4 max-w-xs text-base leading-relaxed text-slate-600;
+}
+
+.home__start {
+  @apply mt-8 flex min-h-14 items-center justify-center gap-3 rounded-xl bg-teal-700
+    px-4 font-semibold text-white hover:bg-teal-800;
+
+  &:focus-visible {
+    outline: 3px solid #115e59;
+    outline-offset: 4px;
+  }
+}
