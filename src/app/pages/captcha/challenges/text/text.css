@@ -1,0 +1,14 @@
+@reference "tailwindcss";
+
+.code {
+  @apply flex justify-center gap-2 font-mono;
+  background-image: repeating-linear-gradient(25deg, transparent 0 10px, #0d948820 10px 12px);
+}
+
+.code__character:nth-child(odd) {
+  transform: rotate(-10deg);
+}
+
+.code__character:nth-child(even) {
+  transform: translateY(3px) rotate(9deg);
+}

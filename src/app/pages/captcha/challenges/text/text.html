@@ -1,0 +1,17 @@
+<h1 class="challenge__title" id="challenge-title">Enter the code</h1>
+<p class="challenge__prompt code" id="code">
+  @for (character of challenge().code; track $index) {
+    <span class="code__character">{{ character }}</span>
+  }
+</p>
+<label class="challenge__label" for="answer">Code shown above</label>
+<input
+  class="challenge__answer"
+  id="answer"
+  type="text"
+  autocomplete="off"
+  autocapitalize="characters"
+  spellcheck="false"
+  aria-describedby="code"
+  [maxLength]="challenge().code.length"
+/>

@@ -22,32 +22,16 @@
         }
       </div>
 
-      <h1 class="captcha__title" id="challenge-title">
-        @switch (challenge.type) {
-          @case ('math') {
-            Solve the equation
-          }
-          @case ('text') {
-            Enter the code
-          }
-          @case ('image') {
-            Select every {{ challenge.targetCategory }}
-          }
+      @switch (challenge.type) {
+        @case ('math') {
+          <app-math-challenge [challenge]="challenge" />
         }
-      </h1>
-      @if (challenge.type === 'math') {
-        <p class="captcha__equation" id="equation">
-          {{ challenge.left }} {{ challenge.operator }} {{ challenge.right }} = ?
-        </p>
-        <label class="captcha__label" for="answer">Your answer</label>
-        <input
-          class="captcha__answer"
-          id="answer"
-          type="text"
-          inputmode="numeric"
-          autocomplete="off"
-          aria-describedby="equation"
-        />
+        @case ('text') {
+          <app-text-challenge [challenge]="challenge" />
+        }
+        @case ('image') {
+          <app-image-challenge [challenge]="challenge" />
+        }
       }
       <footer class="captcha__actions">
         <button class="captcha__button" type="button" disabled>Previous</button>

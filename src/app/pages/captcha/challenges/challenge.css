@@ -1,0 +1,31 @@
+@reference "tailwindcss";
+
+:host {
+  @apply block;
+}
+
+.challenge__title {
+  @apply mt-7 text-center font-bold;
+  font-size: 1.5rem;
+}
+
+.challenge__prompt {
+  @apply my-5 rounded-2xl bg-teal-50 py-6 text-center font-bold;
+  font-size: 2.25rem;
+}
+
+.challenge__label {
+  @apply block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.challenge__answer {
+  @apply mt-2 w-full rounded-xl px-4 py-3;
+  border: 1px solid #94a3b8;
+}
+
+.challenge__answer:focus-visible {
+  outline: 3px solid #115e59;
+  outline-offset: 3px;
+}

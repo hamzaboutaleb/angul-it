@@ -1,0 +1,26 @@
+@reference "tailwindcss";
+
+.tiles {
+  @apply mt-5 grid grid-cols-3 gap-2;
+}
+
+.tiles__item {
+  @apply relative cursor-pointer;
+}
+
+.tiles__checkbox {
+  @apply absolute top-1 right-1 size-4 cursor-pointer accent-teal-700;
+}
+
+.tiles__image {
+  @apply aspect-square w-full rounded-xl border-2 border-slate-200 bg-slate-50;
+}
+
+.tiles__checkbox:checked + .tiles__image {
+  @apply border-teal-700 bg-teal-50;
+}
+
+.tiles__checkbox:focus-visible + .tiles__image {
+  outline: 2px solid #115e59;
+  outline-offset: 2px;
+}

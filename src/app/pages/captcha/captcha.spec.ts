@@ -37,4 +37,40 @@ describe('Captcha', () => {
     expect(page.textContent).toContain('Enter the code');
     expect(page.querySelector('#equation')).toBeNull();
   });
+
+  it('preserves repeated characters in the code and limits input length', async () => {
+    TestBed.inject(ChallengeService).startSession([{ type: 'text', code: 'S7S77' }]);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/captcha', Captcha);
+    const page = harness.routeNativeElement!;
+    expect(page.querySelector('#code')?.textContent?.trim()).toBe('S7S77');
+    expect(page.querySelector('input')?.maxLength).toBe(5);
+  });
+
+  it('lets users select and deselect multiple image tiles independently', async () => {
+    TestBed.inject(ChallengeService).startSession([
+      {
+        type: 'image',
+        targetCategory: 'circle',
+        images: ['mint', 'gold'].map((color) => ({
+          id: color,
+          src: `shapes/${color}-circle.svg`,
+          alt: `${color} circle`,
+          category: 'circle',
+        })),
+      },
+    ]);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/captcha', Captcha);
+    const page = harness.routeNativeElement!;
+    expect(page.textContent).toContain('Select every circle');
+    const tiles = page.querySelectorAll('input');
+    expect(tiles.length).toBe(2);
+    tiles[0].click();
+    tiles[1].click();
+    expect(tiles[0].checked).toBe(true);
+    tiles[0].click();
+    expect(tiles[0].checked).toBe(false);
+    expect(tiles[1].checked).toBe(true);
+  });
 });

@@ -1,0 +1,13 @@
+<h1 class="challenge__title" id="challenge-title">Solve the equation</h1>
+<p class="challenge__prompt" id="equation">
+  {{ challenge().left }} {{ challenge().operator }} {{ challenge().right }} = ?
+</p>
+<label class="challenge__label" for="answer">Your answer</label>
+<input
+  class="challenge__answer"
+  id="answer"
+  type="text"
+  inputmode="numeric"
+  autocomplete="off"
+  aria-describedby="equation"
+/>
