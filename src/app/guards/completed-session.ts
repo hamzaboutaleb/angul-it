@@ -4,7 +4,10 @@ import { ChallengeService } from '../services/challenge';
 
 export const completedSessionGuard: CanActivateFn = () => {
   const challenges = inject(ChallengeService);
+  const router = inject(Router);
+
   if (challenges.isCompleted()) return true;
 
-  return inject(Router).parseUrl(challenges.currentStage() ? '/captcha' : '/');
+  const redirectPath = challenges.currentStage() ? '/captcha' : '/';
+  return router.parseUrl(redirectPath);
 };

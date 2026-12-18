@@ -4,6 +4,10 @@ import { ChallengeService } from '../services/challenge';
 
 export const activeSessionGuard: CanActivateFn = () => {
   const challenges = inject(ChallengeService);
-  if (challenges.isCompleted()) return inject(Router).parseUrl('/result');
-  return challenges.currentStage() ? true : inject(Router).parseUrl('/');
+  const router = inject(Router);
+
+  if (challenges.isCompleted()) return router.parseUrl('/result');
+  if (challenges.currentStage()) return true;
+
+  return router.parseUrl('/');
 };
