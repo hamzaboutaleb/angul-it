@@ -70,3 +70,15 @@
   background-color: #ccfbf1;
   color: #115e59;
 }
+
+.captcha__button:enabled {
+  cursor: pointer;
+}
+
+.captcha__solved {
+  @apply mt-6 text-center font-bold text-teal-700;
+}
+
+.captcha__error {
+  @apply mt-3 text-red-700;
+}
