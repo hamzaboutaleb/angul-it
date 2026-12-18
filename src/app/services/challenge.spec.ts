@@ -42,4 +42,18 @@ describe('ChallengeService', () => {
     expect(service.progress()).toBe(0);
     expect(service.isCompleted()).toBe(false);
   });
+
+  it('blocks skips, blank answers and changes after completion', () => {
+    const service = TestBed.inject(ChallengeService);
+    service.startSession([{ type: 'math', left: 2, operator: '×', right: 3 }]);
+    expect(service.nextStage()).toBe(false);
+    service.previousStage();
+    expect(service.submitAnswer('   ')).toBe(false);
+    expect(service.currentStage()?.attempts).toBe(0);
+    expect(service.submitAnswer('6abc')).toBe(false);
+    expect(service.submitAnswer('6')).toBe(true);
+    const finished = service.session();
+    expect(service.submitAnswer('6')).toBe(false);
+    expect(service.session()).toBe(finished);
+  });
 });

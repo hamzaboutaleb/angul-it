@@ -1,3 +1,4 @@
+import { checkAnswer, type Answer } from './check-answer';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import type { Challenge } from '../models/challenge';
 import type { Session } from '../models/session';
@@ -52,5 +53,42 @@ export class ChallengeService {
       startedAt: Date.now(),
       completedAt: null,
     });
+  }
+
+  previousStage(): void {
+    const session = this.session();
+    if (!session || !this.canGoPrevious() || this.isCompleted()) return;
+
+    this.sessionState.set({ ...session, currentStageIndex: session.currentStageIndex - 1 });
+  }
+
+  submitAnswer(answer: Answer): boolean {
+    const session = this.session();
+    const stage = this.currentStage();
+    if (!session || !stage || this.isCompleted()) return false;
+    if (stage.solved) return this.nextStage();
+
+    const empty = typeof answer === 'string' ? !answer.trim() : !answer.length;
+    if (empty) return false;
+
+    const solved = checkAnswer(stage.challenge, answer);
+    const stages = [...session.stages];
+    stages[session.currentStageIndex] = { ...stage, solved, attempts: stage.attempts + 1 };
+    this.sessionState.set({ ...session, stages });
+    return solved && this.nextStage();
+  }
+
+  nextStage(): boolean {
+    const session = this.session();
+    if (!session || !this.currentStage()?.solved || this.isCompleted()) return false;
+
+    const next = session.currentStageIndex + 1;
+    if (next < session.stages.length) {
+      this.sessionState.set({ ...session, currentStageIndex: next });
+    } else {
+      if (!session.stages.every((stage) => stage.solved)) return false;
+      this.sessionState.set({ ...session, completedAt: Date.now() });
+    }
+    return true;
   }
 }
