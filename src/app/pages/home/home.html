@@ -7,7 +7,7 @@
     <p class="home__description">
       Solve a series of short puzzles to verify you're human. Answer each one correctly to move on.
     </p>
-    <a class="home__start" routerLink="/captcha">
+    <button class="home__start" type="button" (click)="startChallenge()">
       Start challenge
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -18,6 +18,6 @@
           stroke-linejoin="round"
         />
       </svg>
-    </a>
+    </button>
   </section>
 </main>

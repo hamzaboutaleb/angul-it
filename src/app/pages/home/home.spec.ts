@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { routes } from '../../app.routes';
+import { ChallengeService } from '../../services/challenge';
 import { Home } from './home';
-import { provideRouter } from '@angular/router';
 
 describe('Home', () => {
   let component: Home;
@@ -9,7 +11,7 @@ describe('Home', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
-      providers: [provideRouter([])],
+      providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Home);
@@ -21,9 +23,16 @@ describe('Home', () => {
     expect(component).toBeTruthy();
   });
 
-  it('links to the challenge', () => {
-    const start = fixture.nativeElement.querySelector('a');
-    expect(start.textContent).toContain('Start challenge');
-    expect(start.getAttribute('href')).toBe('/captcha');
+  it('starts a fresh session and navigates to the CAPTCHA page', async () => {
+    const service = TestBed.inject(ChallengeService);
+    expect(service.session()).toBeNull();
+
+    fixture.nativeElement.querySelector('button').click();
+    await fixture.whenStable();
+
+    const session = service.session();
+    expect(session?.stages).toHaveLength(3);
+    expect(session?.currentStageIndex).toBe(0);
+    expect(TestBed.inject(Router).url).toBe('/captcha');
   });
 });

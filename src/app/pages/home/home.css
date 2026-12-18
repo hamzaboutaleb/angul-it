@@ -32,7 +32,7 @@
 }
 
 .home__start {
-  @apply mt-8 flex min-h-14 items-center justify-center gap-3 rounded-xl bg-teal-700
+  @apply mt-8 flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-teal-700
     px-4 font-semibold text-white hover:bg-teal-800;
 
   &:focus-visible {
